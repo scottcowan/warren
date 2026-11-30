@@ -146,7 +146,7 @@ RUN curl -fsSL "https://raw.githubusercontent.com/pyenv/pyenv-installer/bdd89156
 # before this) gave the workspace user "command not found". The verified binary is
 # installed as a root-owned file in /usr/local/bin instead, and the installer's copy
 # and state under /root are removed.
-ARG CLAUDE_CODE_VERSION=2.1.309
+ARG CLAUDE_CODE_VERSION=2.1.326
 RUN curl -fsSL https://claude.ai/install.sh | bash -s ${CLAUDE_CODE_VERSION} \
     && case "${TARGETARCH}" in \
          amd64) _CC_PLATFORM=linux-x64 ;; \

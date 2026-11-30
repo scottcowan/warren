@@ -87,7 +87,7 @@ RUN curl -fsSL "https://raw.githubusercontent.com/pyenv/pyenv-installer/bdd89156
 # It installs under $HOME, /root at build time. The binary is copied to a root-owned
 # /usr/local/bin/claude and the installer's copy and state removed, so a non-root
 # container user can run it too (a symlink into the 0700 /root can't be followed).
-RUN curl -fsSL https://claude.ai/install.sh | bash -s 2.1.309 \
+RUN curl -fsSL https://claude.ai/install.sh | bash -s 2.1.326 \
     && install -m 0755 "$(readlink -f /root/.local/bin/claude)" /usr/local/bin/claude \
     && claude --version \
     && rm -rf /root/.local/bin/claude /root/.local/share/claude /root/.claude /root/.claude.json
