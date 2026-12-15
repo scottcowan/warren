@@ -146,7 +146,7 @@ RUN curl -fsSL "https://raw.githubusercontent.com/pyenv/pyenv-installer/bdd89156
 # before this) gave the workspace user "command not found". The verified binary is
 # installed as a root-owned file in /usr/local/bin instead, and the installer's copy
 # and state under /root are removed.
-ARG CLAUDE_CODE_VERSION=2.1.309
+ARG CLAUDE_CODE_VERSION=2.1.345
 RUN curl -fsSL https://claude.ai/install.sh | bash -s ${CLAUDE_CODE_VERSION} \
     && case "${TARGETARCH}" in \
          amd64) _CC_PLATFORM=linux-x64 ;; \
@@ -183,9 +183,9 @@ RUN curl -fsSL https://claude.ai/install.sh | bash -s ${CLAUDE_CODE_VERSION} \
 # this version (docs/harnesses.md), so a bump needs that check redone.
 # /etc/codex/config.toml is codex's system config layer, read under the CODEX_HOME one
 # warren generates: it turns off the update check at startup (codex has no env var for it).
-ARG CODEX_VERSION=0.166.0
-ARG CODEX_SHA256_AMD64=a0bf572d2f93f056c6712a6da348e96078dc84f3885fd7be67807ef389cb3978
-ARG CODEX_SHA256_ARM64=94eb707605ec2646b2e05b7edf7c4e7b3ccf02b16237c34ae9beb8cfb7f810a9
+ARG CODEX_VERSION=0.177.4
+ARG CODEX_SHA256_AMD64=ce7f935d57c42f85e579062da33705e99bd1f88dd174d2abd866db077e63d22c
+ARG CODEX_SHA256_ARM64=191243322a421a9d6004051abae7258438566b726ac748d91a10c6aaf01bfeff
 RUN case "${TARGETARCH}" in \
          amd64) _CX_TRIPLE=x86_64-unknown-linux-musl; _CX_SHA256="${CODEX_SHA256_AMD64}" ;; \
          arm64) _CX_TRIPLE=aarch64-unknown-linux-musl; _CX_SHA256="${CODEX_SHA256_ARM64}" ;; \
