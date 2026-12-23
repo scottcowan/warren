@@ -32,7 +32,14 @@ def test_every_route_is_classified():
 def test_classification_has_no_stale_or_overlapping_entries():
     routes = _app_routes()
     classified = UI_READ_ROUTES | UI_ACT_ROUTES | UI_DENIED_ROUTES
-    assert not classified - routes, f"entries without a route: {sorted(classified - routes)}"
+    # /docs, /redoc, /openapi.json mount only when WARREN_ENABLE_DOCS=1; still classified
+    # (denied to ui-* scopes) so they fail closed the moment an operator turns them on.
+    docs_routes = {
+        ("GET", "/openapi.json"), ("GET", "/docs"), ("GET", "/docs/oauth2-redirect"), ("GET", "/redoc"),
+    }
+    assert not classified - routes - docs_routes, (
+        f"entries without a route: {sorted(classified - routes - docs_routes)}"
+    )
     assert not (UI_READ_ROUTES & UI_ACT_ROUTES)
     assert not (UI_READ_ROUTES & UI_DENIED_ROUTES)
     assert not (UI_ACT_ROUTES & UI_DENIED_ROUTES)
