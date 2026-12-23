@@ -10,7 +10,7 @@ dependencies = [
   "pyyaml>=6.0,<7",
   "structlog>=24.4",
   "docker>=7.2,<8",
-  "httpx>=0.28,<0.29",
+  "httpx>=0.29.0,<0.30",
   "PyJWT>=2.14,<3",  # GitHub App JWT for workspace token issuers (AK1)
   "cryptography>=50.0,<51",  # RS256 for PyJWT
 ]
