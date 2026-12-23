@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Warren — isolated workspaces for AI agents</title>
+  <meta name="description" content="Warren is an open-source environment broker for AI agent workspaces: scoped files, secrets and git state, on your laptop, your own host or ECS Fargate.">
+  <link rel="canonical" href="https://warrn.dev/">
+  <meta property="og:title" content="Warren — isolated workspaces for AI agents">
+  <meta property="og:description" content="Open-source environment broker for AI agent workspaces.">
+  <meta property="og:url" content="https://warrn.dev/">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="wrap nav">
+    <a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28">warren</a>
+    <nav>
+      <a href="#quickstart">Quickstart</a>
+      <a href="#security">Security</a>
+      <a href="https://github.com/scottcowan/warren">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="wrap hero">
+      <h1>A burrow for every agent.</h1>
+      <p class="lede">Warren sets up isolated, permission-scoped workspaces for AI coding agents. The right files, secrets and git state are there when the agent lands. Then Warren gets out of the way.</p>
+      <p class="actions">
+        <a class="button primary" href="#quickstart">Get started</a>
+        <a class="button" href="https://github.com/scottcowan/warren">View source</a>
+      </p>
+      <p class="fine">Open source, MIT. Works with Claude Code, Codex, opencode, Cursor and pi, or your own harness.</p>
+    </section>
+
+    <figure class="wrap burrow">
+      <svg viewBox="0 0 800 300" role="img" aria-labelledby="burrow-title">
+        <title id="burrow-title">One project branching into three separate workspaces, each with its own permissions</title>
+        <path class="soil" d="M0 62 Q200 48 400 60 T800 58 V300 H0 Z"/>
+        <path class="tunnel" d="M400 56 V112 M400 112 C400 160 150 130 140 200 M400 112 V196 M400 112 C400 160 650 130 660 200"/>
+        <ellipse class="chamber" cx="140" cy="232" rx="112" ry="48"/>
+        <ellipse class="chamber" cx="400" cy="232" rx="112" ry="48"/>
+        <ellipse class="chamber" cx="660" cy="232" rx="112" ry="48"/>
+        <rect class="entrance" x="315" y="28" width="170" height="34" rx="17"/>
+        <text class="entrance-label" x="400" y="50">myproject</text>
+        <text class="name" x="140" y="228">observe</text>
+        <text class="perm" x="140" y="250">read only</text>
+        <text class="name" x="400" y="228">develop</text>
+        <text class="perm" x="400" y="250">read and write</text>
+        <text class="name" x="660" y="228">develop.claude</text>
+        <text class="perm" x="660" y="250">agent session</text>
+      </svg>
+      <figcaption>A project is one repo. Its templates decide what each workspace can see and do.</figcaption>
+    </figure>
+
+    <section class="wrap" id="local">
+      <h2>Local: on your machine</h2>
+      <p>No server to run. The CLI creates the sandbox itself.</p>
+      <div class="grid">
+        <article>
+          <h3>OS sandboxes or Docker</h3>
+          <p>Use Seatbelt on macOS, bubblewrap or nsjail on Linux, or your local Docker or Podman.</p>
+        </article>
+        <article>
+          <h3>Secrets per template</h3>
+          <p>A workspace receives only the entries its template declares from the project's <code>secrets.env</code>. That file is not encrypted.</p>
+        </article>
+        <article>
+          <h3>Scoped AWS access</h3>
+          <p>Give a template one AWS profile. By default the workspace gets that profile's short-lived credentials, not your SSO cache.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap" id="server">
+      <h2>Server: your host or AWS</h2>
+      <p>Run warren-server on Podman, Docker or ECS Fargate when work should live off your laptop or be shared with a team.</p>
+      <div class="grid">
+        <article>
+          <h3>Encrypted secret store</h3>
+          <p>Each user's secrets are stored encrypted on the server and delivered when a workspace is provisioned.</p>
+        </article>
+        <article>
+          <h3>Users and shared projects</h3>
+          <p>Workspaces belong to whoever created them. Admins can publish a project for everyone, and users can override it.</p>
+        </article>
+        <article>
+          <h3>Headless runs</h3>
+          <p><code>warren run</code> starts a template on a prompt and keeps the status, final message, changed files and PR links after the workspace is gone.</p>
+        </article>
+        <article>
+          <h3>Idle cleanup</h3>
+          <p>Stop idle workspaces automatically, and optionally destroy them later.</p>
+        </article>
+        <article>
+          <h3>Many servers, one CLI</h3>
+          <p>Register any number of servers. Listing and connecting work across local workspaces and every remote.</p>
+        </article>
+        <article>
+          <h3>Event stream</h3>
+          <p>Follow each workspace's lifecycle events as NDJSON over HTTP.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <h2>Either way</h2>
+      <p>Projects are described once in YAML, with templates that nest and inherit. Each workspace starts with its own checkout, can use short-lived GitHub App tokens when configured, and can be driven by an MCP client through the bundled MCP server.</p>
+    </section>
+
+    <section class="wrap">
+      <h2>Run it where you like</h2>
+      <div class="table">
+        <table>
+          <thead><tr><th>Where</th><th>Runtimes</th><th>Good for</th></tr></thead>
+          <tbody>
+            <tr><td>Your machine</td><td>Seatbelt, bubblewrap, nsjail, Docker</td><td>No server to run</td></tr>
+            <tr><td>Your own host</td><td>Podman (rootless), Docker</td><td>A homelab or cloud VM</td></tr>
+            <tr><td>AWS</td><td>ECS Fargate</td><td>One task per workspace, no host to manage</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="wrap" id="quickstart">
+      <h2>Quickstart</h2>
+      <p>You need Python 3.11+, <a href="https://docs.astral.sh/uv/">uv</a> and one of the local runtimes above. On Windows, use <a href="https://github.com/scottcowan/warren/blob/main/docs/wsl2.md">WSL2</a>.</p>
+      <pre><code>git clone https://github.com/scottcowan/warren.git
+cd warren
+uv sync
+
+uv run warren init                      # choose "local"
+uv run warren project add myproject --repo git@github.com:you/myproject.git
+uv run warren new myproject observe     # provision and connect</code></pre>
+      <p>To share a server with a team or run on ECS, see the <a href="https://github.com/scottcowan/warren#readme">README</a>.</p>
+    </section>
+
+    <section class="wrap" id="security">
+      <h2>Security, stated plainly</h2>
+      <p>Warren's design assumes the agent, and everything it can write, is hostile. How far that holds depends on the runtime.</p>
+      <ul>
+        <li><strong>Seatbelt on macOS contains mistakes. It is not a security boundary.</strong> Use Podman or ECS for untrusted work.</li>
+        <li><strong>Outbound network access is open</strong> on every runtime except nsjail. An agent can send anything it can read.</li>
+        <li><strong>Containers and Linux sandboxes share the host kernel.</strong> Fargate gives each task its own micro-VM.</li>
+      </ul>
+      <p>Read the full <a href="https://github.com/scottcowan/warren/blob/main/docs/threat-model.md">threat model</a> before relying on it, and report issues through the <a href="https://github.com/scottcowan/warren/blob/main/SECURITY.md">security policy</a>.</p>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>Warren · MIT licence</span>
+    <a href="https://github.com/scottcowan/warren">github.com/scottcowan/warren</a>
+  </footer>
+</body>
+</html>
