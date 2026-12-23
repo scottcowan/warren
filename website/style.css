@@ -1,0 +1,168 @@
+:root {
+  --bg: #faf6ef;
+  --surface: #fffdf9;
+  --text: #2a211b;
+  --muted: #6d5f53;
+  --line: #e4d9ca;
+  --accent: #a4471f;
+  --accent-text: #fffaf5;
+  --soil: #e9dcc6;
+  --tunnel: #cdb795;
+  --code-bg: #2a211b;
+  --code-text: #f3e9da;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #171210;
+    --surface: #211a16;
+    --text: #f1e9de;
+    --muted: #b3a596;
+    --line: #3a2f28;
+    --accent: #e8895a;
+    --accent-text: #1d120c;
+    --soil: #2a201a;
+    --tunnel: #4a3a2e;
+    --code-bg: #0f0b09;
+    --code-text: #f1e9de;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+a { color: var(--accent); }
+
+.wrap {
+  max-width: 880px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+nav { display: flex; gap: 20px; }
+nav a { color: var(--muted); text-decoration: none; }
+nav a:hover { color: var(--accent); }
+
+.hero { text-align: center; padding-block: 56px 32px; }
+
+h1, h2, h3 {
+  font-family: ui-serif, "Iowan Old Style", Georgia, serif;
+  line-height: 1.2;
+}
+
+h1 { font-size: clamp(2.4rem, 7vw, 4rem); margin: 0 0 16px; }
+h2 { font-size: 1.8rem; margin: 72px 0 20px; }
+h3 { font-size: 1.15rem; margin: 0 0 6px; }
+
+.lede { max-width: 620px; margin: 0 auto 28px; color: var(--muted); font-size: 1.15rem; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+
+.button {
+  padding: 10px 22px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.fine, figcaption { color: var(--muted); font-size: 0.9rem; text-align: center; }
+
+.burrow { margin-block: 0; }
+.burrow svg { display: block; width: 100%; height: auto; }
+.soil { fill: var(--soil); }
+.tunnel { fill: none; stroke: var(--tunnel); stroke-width: 18; stroke-linecap: round; }
+.chamber { fill: var(--surface); stroke: var(--tunnel); stroke-width: 6; }
+.entrance { fill: var(--accent); }
+.burrow text { text-anchor: middle; font-family: ui-monospace, Menlo, Consolas, monospace; }
+.entrance-label { fill: var(--accent-text); font-size: 17px; font-weight: 700; }
+.name { fill: var(--text); font-size: 18px; font-weight: 700; }
+.perm { fill: var(--muted); font-size: 14px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+article {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px;
+}
+
+article p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.9em; }
+
+pre {
+  overflow-x: auto;
+  background: var(--code-bg);
+  color: var(--code-text);
+  border-radius: 14px;
+  padding: 20px;
+  line-height: 1.7;
+}
+
+.table { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 12px 16px 12px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-size: 0.85rem; }
+
+li { margin-bottom: 8px; }
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 80px;
+  padding-block: 24px 40px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* The diagram scales with the page, so its labels need to grow on phones. */
+@media (max-width: 600px) {
+  .entrance-label, .name { font-size: 24px; }
+  .perm { font-size: 19px; }
+}
