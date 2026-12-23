@@ -2,6 +2,20 @@
 
 Image releases, newest first. Written by scripts/release.py.
 
+## warren-server 1.10.1 (2026-12-23)
+
+- build(deps): bump the python group across 1 directory with 2 updates (#119) (937adaa)
+- build(deps): bump opentelemetry-api (#127) (50e1f72)
+
+## warren-docker-dev-base 1.2.1 (2026-12-23)
+
+- build(deps): bump the docker group across 2 directories with 2 updates (#115) (ddb9b96)
+- build(deps): bump cross-spawn and @earendil-works/pi-coding-agent (#126) (9b79186)
+
+## warren-ecs-dev-base 1.3.1 (2026-12-23)
+
+- build(deps): bump ws (#120) (6698c2b)
+
 ## warren-server 1.10.0 (2026-11-13)
 
 - feat(server): token scopes (full/ui-read/ui-act), child limits, lineage revoke (#100) (9bbc88a)
