@@ -19,7 +19,7 @@
 #
 # Pinned by digest like warren-docker-dev-base pins warren-docker-base:
 # warren-docker-dev-base 1.1.0 (multi-arch), the first release with codex and pi, as of 2026-11-09.
-FROM ghcr.io/scottcowan/warren-docker-dev-base:1.1.0@sha256:33be0122920dc1956fa5d655ebcc5df4803e4b704a75d28b22db28ec953168ca
+FROM ghcr.io/scottcowan/warren-docker-dev-base:1.2.0@sha256:c8d5a8713db73558774d242ae0b45629237b55ab946af61176fa6cc038b77738
 
 # openssh-server from Debian's archive. Its postinst host keys are deleted (no image, and
 # so no two workspaces, share a host key), the default sshd_config is replaced and the
